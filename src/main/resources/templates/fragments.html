@@ -1,12 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
 </head>
 <body>
-    <div th:fragment="footer">
-        <a th:href="@{/logout}">Home</a>
-    </div>
+    <header class="container-fluid" th:fragment="header">
+        <div class="row">
+            <div class="col-sm-6 p-2 bg-dark text-light">
+                <b sec:authentication="principal.username"></b> with roles: <span th:text="${roleNames}"></span>
+            </div>
+            <div class="col-sm-6 p-2 bg-dark text-white-50 text-end">
+                <a class="text-white-50 text-decoration-none" th:href="@{/logout}">Logout</a>
+            </div>
+        </div>
+    </header>
 </body>
 </html>

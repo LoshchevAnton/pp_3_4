@@ -1,6 +1,9 @@
 package ru.kata.spring.boot_security.demo.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -10,13 +13,18 @@ import java.util.stream.Collectors;
 
 @Entity
 @Table(name="users")
+@Data
+@NoArgsConstructor
 public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name="username", nullable = false, unique = true)
-    private String name;
+    @Column(name="firstname", nullable = false)
+    private String firstName;
+
+    @Column(name="lastname", nullable = false)
+    private String lastName;
 
     @Column(name="email", nullable = false, unique = true)
     private String email;
@@ -24,50 +32,18 @@ public class User implements UserDetails {
     @Column(name="password")
     private String password;
 
+    @Column(name="age", nullable = false)
+    private Integer age;
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "authorities", joinColumns = @JoinColumn(name="user_id"), inverseJoinColumns = @JoinColumn(name="role_id"))
     private Set<Role> roles;
 
-    public User() {
-        //
-    }
-
-    public User(String name, String email, String password) {
-        this.name = name;
+    public User(String firstName, String lastName, String email, Integer age) {
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.email = email;
-        this.password = password;
-    }
-
-    public Integer getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public Set<Role> getRoles() {
-        return roles;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setRoles(Set<Role> roles) {
-        this.roles = roles;
+        this.age = age;
     }
 
     @Override
@@ -82,7 +58,7 @@ public class User implements UserDetails {
 
     @Override
     public String getUsername() {
-        return name;
+        return email;
     }
 
     public List<String> getRoleNames() {

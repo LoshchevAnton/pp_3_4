@@ -1,40 +1,58 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title></title>
-</head>
-<body>
-<div th:insert="~{fragments :: footer}"></div>
-<form th:action="${isNew} ? '/admin/create' : ${'/admin/update?id=' + user.id}" method="post">
-    <div>
-        <label for="name">
-            Name
-            <input id="name" type="text" name="name" th:value="${isNew} ? '': ${user.name}" th:disabled="${!isAdmin}">
-        </label>
-    </div>
-    <div>
-        <label for="password">
-            Password
-            <input id="password" type="password" name="password" th:value="${isNew} ? '': ${user.password}" th:disabled="${!isAdmin}">
-        </label>
-    </div>
-    <div>
-        <label for="email">
-            E-mail
-            <input id="email" type="email" name="email" th:value="${isNew} ? '': ${user.email}" th:disabled="${!isAdmin}">
-        </label>
-    </div>
-    <h3>Roles</h3>
-    <div th:each="role : ${roles}">
-        <input th:id="${role}" type="checkbox" name="roles" th:value="${role}" th:checked="${isNew} ? false : ${roleNames.contains(role)}" th:disabled="${!isAdmin}">
-        <label th:for="${role}" th:text="${role}">Role name</label>
-    </div>
-    <button type="submit" th:if="${isAdmin}" th:text="${isNew} ? 'Create': 'Update'">Caption</button>
-</form>
-<form th:if="${!isNew && isAdmin}" th:action="@{/admin/delete(id=${user.id})}" method="post">
-    <button type="submit">Delete</button>
-</form>
-</body>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" th:href="@{/styles/bootstrap.min.css}" />
+        <link rel="stylesheet" th:href="@{/styles/custom.css}" />
+        <script th:src="@{scripts/bootstrap.js}"></script>
+		<title>User page</title>
+	</head>
+	<body>
+		<header th:insert="~{fragments :: header}"></header>
+		<main class="container-fluid flex-fill d-flex flex-column p-0">
+			<div class="row flex-fill h-100 m-0">
+				<aside class="col-2 p-0 pt-2">
+                    <div class="p-1 rounded" sec:authorize="hasAuthority('ADMIN')">
+                        <a th:href="@{/admin/users}" class="text-primary text-decoration-none">Admin</a>
+                    </div>
+					<div class="p-1 bg-primary rounded">
+						<a th:href="@{/user}" class="text-white text-decoration-none">User</a>
+					</div>
+				</aside>
+				<div class="col-10 p-2 bg-light">
+					<h2>User information-page</h2>
+					<div class="border">
+						<h5 class="p-2 bg-light">About user</h5>
+						<table class="table bg-white">
+							<thead>
+								<tr>
+									<th scope="col">ID</th>
+									<th scope="col">First Name</th>
+									<th scope="col">Last Name</th>
+									<th scope="col">Age</th>
+									<th scope="col">Email</th>
+									<th scope="col">Role</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td th:text="${user.id}">id</td>
+									<td th:text="${user.firstName}">admin</td>
+									<td th:text="${user.lastName}">admin</td>
+									<td th:text="${user.age}">35</td>
+									<td th:text="${user.email}">admin@mail.ru</td>
+									<td th:text="${user.getRoleNames()}">ADMIN USER</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</main>
+		<script
+                th:src="@{scripts/bootstrap.bundle.min.js}"
+			    crossorigin="anonymous"
+		></script>
+	</body>
 </html>

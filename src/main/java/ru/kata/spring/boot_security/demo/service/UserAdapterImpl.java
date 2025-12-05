@@ -14,8 +14,11 @@ public class UserAdapterImpl implements UserAdaper{
 
     @Override
     public User convertFromFormUser(FormUser formUser, Set<Role> roles, String password) {
-        User user = new User(formUser.getName(),  formUser.getEmail(), password);
+        User user = new User(formUser.getFirstName(), formUser.getLastName(), formUser.getEmail(), formUser.getAge());
         user.setId(formUser.getId());
+        if (!password.isEmpty()) {
+            user.setPassword(password);
+        }
         if (formUser.getRoles() != null) {
             user.setRoles(roles);
         }

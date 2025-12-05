@@ -1,6 +1,8 @@
 package ru.kata.spring.boot_security.demo.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -34,11 +36,15 @@ public class AdminController {
     }
 
     @GetMapping("/users")
-    public String getAllUsers(Model model) {
+    public String getAllUsers(Model model, @AuthenticationPrincipal UserDetails userDetails) {
+        String name = userDetails.getUsername();
+        User user = userService.getUserByName(name);
         model.addAttribute("roles", roleService.getAll().stream().map(r -> r.getAuthority()).collect(Collectors.toList()));
+        model.addAttribute("roleNames", user.getRoleNames());
+
         List<User> users = userService.getAll();
         model.addAttribute("users", users.toArray());
-        return "users";
+        return "admin";
     }
 
     @GetMapping("/user")
@@ -65,18 +71,20 @@ public class AdminController {
     public String add(@ModelAttribute FormUser formUser) {
         List<String> formUserRoles = formUser.getRoles();
         Set<Role> roles = roleService.getByNames(formUserRoles);
-        User user = userAdaper.convertFromFormUser(formUser, roles, encoder.encode(formUser.getPassword()));
+        String sentPassword = formUser.getPassword();
+        User user = userAdaper.convertFromFormUser(formUser, roles, encoder.encode(sentPassword));
         userService.add(user);
-        return "redirect:/admin/user?id=" + user.getId();
+        return "redirect:/admin/users";
     }
 
     @PostMapping("/update")
     public String update(@ModelAttribute FormUser formUser) {
         List<String> formUserRoles = formUser.getRoles();
         Set<Role> roles = roleService.getByNames(formUserRoles);
-        User user = userAdaper.convertFromFormUser(formUser, roles, encoder.encode(formUser.getPassword()));
+        String sentPassword = formUser.getPassword();
+        User user = userAdaper.convertFromFormUser(formUser, roles, (sentPassword.isEmpty() ? "" : encoder.encode(sentPassword)));
         userService.update(user);
-        return "redirect:/admin/user?id=" + user.getId();
+        return "redirect:/admin/users";
     }
 
     @PostMapping("/delete")

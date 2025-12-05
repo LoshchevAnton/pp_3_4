@@ -31,6 +31,9 @@ public class UserServiceImpl implements UserService {
     public void update(User user) {
         Optional<User> optionalUser = userDao.findById(user.getId());
         if (optionalUser.isPresent()) {
+            if (user.getPassword() == null) {
+                user.setPassword(optionalUser.get().getPassword());
+            }
             userDao.save(user);
         }
     }
