@@ -132,7 +132,7 @@
 						>
 							Close
 						</button>
-						<button type="submit" form="userForm" class="btn btn-primary">Edit</button>
+						<button type="button" form="userForm" class="btn btn-primary" data-bs-dismiss="modal">Edit</button>
 					</div>
 				</div>
 			</div>
@@ -142,7 +142,7 @@
 			<div class="row flex-fill h-100 m-0">
 				<aside class="col-2 p-0 pt-2">
 					<div class="p-1 bg-primary rounded" sec:authorize="hasAuthority('ADMIN')">
-						<a th:href="@{/admin/users}" class="text-white text-decoration-none">Admin</a>
+						<a th:href="@{/admin}" class="text-white text-decoration-none">Admin</a>
 					</div>
 					<div class="p-1 rounded">
 						<a th:href="@{/user}" class="text-primary text-decoration-none">User</a>
@@ -203,46 +203,6 @@
 										</tr>
 									</thead>
 									<tbody>
-										<tr th:each="user : ${users}">
-											<td th:text="${user.id}">id</td>
-											<td th:text="${user.firstName}">firstName</td>
-											<td th:text="${user.lastName}">lastName</td>
-											<td th:text="${user.age}">age</td>
-											<td th:text="${user.email}">admin@mail.ru</td>
-											<td th:text="${user.getRoleNames()}">ADMIN USER</td>
-											<td>
-												<button
-                                                        class="bg-info text-white border-0 rounded"
-                                                        data-bs-toggle="modal"
-                                                        data-bs-target="#userModal"
-                                                        th:attr="data-id=${user.id},
-                                                        data-firstName=${user.firstName},
-                                                        data-lastName=${user.lastName},
-                                                        data-age=${user.age},
-                                                        data-email=${user.email},
-                                                        data-role=${user.getRoleNames()},
-                                                        data-operation='edit'"
-												>
-													Edit
-												</button>
-											</td>
-											<td>
-												<button
-                                                        class="bg-danger text-white border-0 rounded"
-                                                        data-bs-toggle="modal"
-                                                        data-bs-target="#userModal"
-                                                        th:attr="data-id=${user.id},
-                                                        data-firstName=${user.firstName},
-                                                        data-lastName=${user.lastName},
-                                                        data-age=${user.age},
-                                                        data-email=${user.email},
-                                                        data-role=${user.getRoleNames()},
-                                                        data-operation='delete'"
-                                                >
-													Delete
-												</button>
-											</td>
-										</tr>
 									</tbody>
 								</table>
 							</div>
@@ -263,6 +223,7 @@
 												th:action="@{/admin/create}"
 												method="post"
 												class="text-center"
+                                                id="addUserForm"
 											>
 												<div class="mb-3">
 													<label
@@ -348,8 +309,9 @@
 													</div>
 												</div>
 												<button
-													type="submit"
+													type="button"
 													class="border-0 rounded bg-success text-light p-2"
+                                                    id="addUserButton"
 												>
 													Add new user
 												</button>

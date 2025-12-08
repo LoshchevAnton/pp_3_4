@@ -3,6 +3,7 @@ package ru.kata.spring.boot_security.demo.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.kata.spring.boot_security.demo.dao.UserDao;
@@ -14,15 +15,19 @@ import java.util.Optional;
 @Service
 public class UserServiceImpl implements UserService {
     private final UserDao userDao;
+    private final PasswordEncoder encoder;
 
     @Autowired
-    public UserServiceImpl(UserDao userDao) {
+    public UserServiceImpl(UserDao userDao,  PasswordEncoder encoder) {
         this.userDao = userDao;
+        this.encoder = encoder;
     }
 
     @Transactional
     @Override
     public User add(User user) {
+        String encodedPassword = encoder.encode(user.getPassword());
+        user.setPassword(encodedPassword);
         return userDao.save(user);
     }
 
@@ -31,8 +36,11 @@ public class UserServiceImpl implements UserService {
     public void update(User user) {
         Optional<User> optionalUser = userDao.findById(user.getId());
         if (optionalUser.isPresent()) {
-            if (user.getPassword() == null) {
+            String password = user.getPassword();
+            if (password == null) {
                 user.setPassword(optionalUser.get().getPassword());
+            } else {
+                user.setPassword(encoder.encode(password));
             }
             userDao.save(user);
         }

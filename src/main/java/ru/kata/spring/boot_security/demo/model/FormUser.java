@@ -27,4 +27,11 @@ public class FormUser {
         this.roles = roles;
     }
 
+    public FormUser(String firstName, String lastName, String email, Integer age) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.password = "";
+        this.age = age;
+    }
 }

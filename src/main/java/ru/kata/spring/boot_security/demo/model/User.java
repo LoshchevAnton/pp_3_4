@@ -1,9 +1,7 @@
 package ru.kata.spring.boot_security.demo.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -13,7 +11,8 @@ import java.util.stream.Collectors;
 
 @Entity
 @Table(name="users")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class User implements UserDetails {
     @Id
@@ -44,6 +43,10 @@ public class User implements UserDetails {
         this.lastName = lastName;
         this.email = email;
         this.age = age;
+    }
+
+    public User(Integer id) {
+        this.id = id;
     }
 
     @Override

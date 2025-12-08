@@ -14,7 +14,7 @@
 			<div class="row flex-fill h-100 m-0">
 				<aside class="col-2 p-0 pt-2">
                     <div class="p-1 rounded" sec:authorize="hasAuthority('ADMIN')">
-                        <a th:href="@{/admin/users}" class="text-primary text-decoration-none">Admin</a>
+                        <a th:href="@{/admin}" class="text-primary text-decoration-none">Admin</a>
                     </div>
 					<div class="p-1 bg-primary rounded">
 						<a th:href="@{/user}" class="text-white text-decoration-none">User</a>
@@ -24,7 +24,7 @@
 					<h2>User information-page</h2>
 					<div class="border">
 						<h5 class="p-2 bg-light">About user</h5>
-						<table class="table bg-white">
+						<table class="table bg-white" id="usersTable">
 							<thead>
 								<tr>
 									<th scope="col">ID</th>
@@ -36,14 +36,6 @@
 								</tr>
 							</thead>
 							<tbody>
-								<tr>
-									<td th:text="${user.id}">id</td>
-									<td th:text="${user.firstName}">admin</td>
-									<td th:text="${user.lastName}">admin</td>
-									<td th:text="${user.age}">35</td>
-									<td th:text="${user.email}">admin@mail.ru</td>
-									<td th:text="${user.getRoleNames()}">ADMIN USER</td>
-								</tr>
 							</tbody>
 						</table>
 					</div>
@@ -54,5 +46,6 @@
                 th:src="@{scripts/bootstrap.bundle.min.js}"
 			    crossorigin="anonymous"
 		></script>
+        <script th:src="@{/scripts/customUser.js}"></script>
 	</body>
 </html>
