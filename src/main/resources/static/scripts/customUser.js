@@ -33,10 +33,19 @@ function fillUsersTable() {
             const usersTableBody = document.querySelector("#usersTable tbody");
             while (usersTableBody.rows.length > 0) usersTableBody.deleteRow(0);
             const newUserRow = usersTableBody.insertRow();
+            fillHeader(userData);
             fillTableRow(newUserRow, userData);
         })
 }
 
+function fillHeader(userData) {
+    const currentUserName = document.getElementById("currentUserName");
+    const currentUserRoles = document.getElementById("currentUserRoles");
+    currentUserName.textContent = userData.email;
+    currentUserRoles.textContent = userData.roles.join(" ");
+}
 const basicUrl = window.location.protocol + "//" + window.location.host;
 
 fillUsersTable();
+
+export {getUserData, fillHeader};

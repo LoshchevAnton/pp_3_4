@@ -8,7 +8,7 @@
     <header class="container-fluid" th:fragment="header">
         <div class="row">
             <div class="col-sm-6 p-2 bg-dark text-light">
-                <b sec:authentication="principal.username"></b> with roles: <span th:text="${roleNames}"></span>
+                <b sec:authentication="principal.username" id="currentUserName"></b> with roles: <span id="currentUserRoles"></span>
             </div>
             <div class="col-sm-6 p-2 bg-dark text-white-50 text-end">
                 <a class="text-white-50 text-decoration-none" th:href="@{/logout}">Logout</a>

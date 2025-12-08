@@ -1,4 +1,6 @@
 
+import {getUserData as getCurrentUserData, fillHeader} from "./customUser.js"
+
 //Fetching procedures
 
 async function getUsersData(url) {
@@ -274,5 +276,9 @@ addUserButton.addEventListener("click", addUserHandler);
 const userModal = document.getElementById("userModal");
 userModal.addEventListener("show.bs.modal", onModalShow);
 const basicUrl = window.location.protocol + "//" + window.location.host;
+
+getCurrentUserData(basicUrl)
+    .then(userData => fillHeader(userData))
+    .catch(error => console.error(error));
 
 fillUsersTable();
